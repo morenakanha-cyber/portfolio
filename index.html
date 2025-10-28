@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PIXEL PUSHERS | Y2K Designer Portfolio</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Inter Font (as standard for modern elements) and custom Y2K fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=VT323&family=Inter:wght@400;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        /* --- CUSTOM TAILWIND CONFIG TRANSLATION --- */
+        :root {
+            /* Y2K / Neo-Brutalist Color Palette */
+            --color-charcoal: #0B0B0C;
+            --color-neon-lime: #CCFF33;
+            --color-hot-pink: #FF3399;
+            --color-cyber-blue: #33CCFF;
+        }
+
+        /* Custom Font Definitions */
+        .font-display { font-family: 'Bebas Neue', sans-serif; }
+        .font-mono { font-family: 'VT323', monospace; }
+
+        /* Custom Utility Classes */
+        .bg-charcoal { background-color: var(--color-charcoal); }
+        .text-neon-lime { color: var(--color-neon-lime); }
+        .text-hot-pink { color: var(--color-hot-pink); }
+        .text-cyber-blue { color: var(--color-cyber-blue); }
+        .border-neon-lime { border-color: var(--color-neon-lime); }
+        .border-hot-pink { border-color: var(--color-hot-pink); }
+        .border-cyber-blue { border-color: var(--color-cyber-blue); }
+        .border-3 { border-width: 3px; }
+        .border-6 { border-width: 6px; }
+
+        /* --- GLITCH/CRT AESTHETICS --- */
+        body {
+            /* CRT Scanline Effect (subtle texture) */
+            background-color: var(--color-charcoal);
+            min-height: 100vh;
+            position: relative;
+        }
+
+        body::after {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            background: repeating-linear-gradient(
+                to bottom,
+                rgba(11, 11, 12, 0.1),
+                rgba(11, 11, 12, 0.1) 1px,
+                transparent 1px,
+                transparent 2px
+            );
+            z-index: 1000;
+            mix-blend-mode: overlay;
+        }
+
+        /* Glitch Animation */
+        @keyframes glitch-keyframe {
+            0% { clip-path: inset(6% 0 7% 0); }
+            25% { clip-path: inset(34% 0 10% 0); }
+            50% { clip-path: inset(10% 0 50% 0); }
+            75% { clip-path: inset(25% 0 35% 0); }
+            100% { clip-path: inset(70% 0 3% 0); }
+        }
+
+        .glitch-text {
+            position: relative;
+        }
+
+        .glitch-text::before,
+        .glitch-text::after {
+            content: attr(data-glitch);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            text-shadow: 0 0 5px rgba(255, 51, 153, 0.7); /* Hot Pink Glow */
+            clip-path: inset(100% 0 0 0);
+        }
+
+        .glitch-text::before {
+            left: 1px;
+            text-shadow: -1px 0 var(--color-cyber-blue);
+            animation: glitch-keyframe 2s linear infinite alternate-reverse;
+            animation-delay: 0.1s;
+        }
+
+        .glitch-text::after {
+            left: -1px;
+            text-shadow: 1px 0 var(--color-neon-lime);
+            animation: glitch-keyframe 2s linear infinite alternate;
+            animation-delay: 0.2s;
+        }
+
+        /* Flash Animation */
+        @keyframes flash-keyframe {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        .animate-flash:hover { animation: flash-keyframe 0.3s 3 step-end; }
+        
+        /* Spin Slow */
+        @keyframes spin-slow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .animate-spin-slow {
+            animation: spin-slow 4s linear infinite;
+        }
+
+        /* Shadow for CTA */
+        .shadow-neon {
+            box-shadow: 8px 8px 0px 0px var(--color-neon-lime);
+        }
+        .hover\:shadow-neon-lg:hover {
+            box-shadow: 16px 16px 0px 0px var(--color-neon-lime);
+        }
+        
+    </style>
+</head>
+<body class="bg-charcoal text-white font-mono min-h-screen">
+
+    <!-- Header Component -->
+    <header class="sticky top-0 z-50 w-full bg-charcoal bg-opacity-95 backdrop-blur-sm border-b-3 border-hot-pink border-dashed shadow-xl">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <div class="text-xl sm:text-2xl font-display text-neon-lime tracking-widest cursor-pointer hover:text-white transition duration-300">
+                <i data-lucide="sparkles" class="inline-block w-6 h-6 mr-1 -mt-1 animate-spin-slow"></i>
+                PIXEL PUSHER
+            </div>
+            <nav class="space-x-4 sm:space-x-6 text-sm sm:text-base">
+                <a href="#work" class="text-white hover:text-cyber-blue transition duration-300 border-b border-transparent hover:border-cyber-blue pb-1">Work</a>
+                <a href="#services" class="text-white hover:text-cyber-blue transition duration-300 border-b border-transparent hover:border-cyber-blue pb-1">Services</a>
+                <a href="#contact" class="px-4 py-2 border-3 border-neon-lime bg-charcoal text-neon-lime font-mono rounded-lg shadow-neon hover:bg-neon-lime hover:text-charcoal transition-all duration-300">
+                    <i data-lucide="zap" class="inline w-4 h-4 mr-1"></i>
+                    HIRE
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="flex-grow">
+        
+        <!-- Hero Section -->
+        <section class="min-h-[80vh] flex items-center justify-center p-8 bg-charcoal border-b-6 border-hot-pink" id="hero">
+            <div class="max-w-5xl text-center">
+                <!-- Large, Glitched Title -->
+                <h1 
+                    class="text-8xl md:text-[10rem] lg:text-[14rem] font-display uppercase leading-none text-neon-lime mb-4 glitch-text" 
+                    data-glitch="ZENITH PIXELS"
+                >
+                    ZENITH PIXELS
+                </h1>
+                <!-- Subtitle / Tagline with chunky border and tilt -->
+                <p class="text-xl md:text-3xl font-mono text-white border-6 border-cyber-blue inline-block p-4 bg-charcoal shadow-xl transform -rotate-1 hover:rotate-0 transition-transform duration-500">
+                    Crafting Pixels, Shaping Brands. <span class="text-hot-pink">VHS Aesthetics, Future Ready.</span>
+                </p>
+
+                <!-- CTA Button with Glitch Hover Effect -->
+                <a 
+                    href="#contact" 
+                    class="mt-12 inline-flex items-center justify-center text-xl font-display uppercase tracking-widest 
+                        px-8 py-4 border-6 border-neon-lime bg-hot-pink text-charcoal rounded-none 
+                        transition-all duration-300 shadow-neon hover:shadow-neon-lg 
+                        group relative overflow-hidden animate-flash"
+                >
+                    <span class="relative z-10">
+                        Let's Glitch Reality Together
+                    </span>
+                    <i data-lucide="move-right" class="w-6 h-6 ml-3 transition-transform group-hover:translate-x-1"></i>
+                </a>
+            </div>
+        </section>
+
+        <!-- Services Section (Asymmetric Bento Box) -->
+        <section class="p-8 md:p-16" id="services">
+            <h2 class="text-5xl md:text-6xl font-display uppercase text-cyber-blue mb-12 text-center glitch-text" data-glitch="SERVICES_DIRECTORY">
+                SERVICES_DIRECTORY
+            </h2>
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Service 1: Custom Logo Design -->
+                <div class="lg:col-span-2 p-8 border-6 border-neon-lime bg-charcoal rounded-3xl transform rotate-1 hover:rotate-0 transition-transform duration-500 shadow-[10px_10px_0px_0px_var(--color-neon-lime)]">
+                    <div class="flex items-center text-4xl font-display uppercase text-hot-pink mb-4">
+                        <i data-lucide="layers" class="w-8 h-8 mr-3 text-neon-lime"></i>
+                        Custom Logo Design
+                    </div>
+                    <p class="font-mono text-white/90">
+                        From Neo-Brutalist marks to pixel-perfect icons, I craft brand identities that break the mold and scream Y2K nostalgia while remaining future-proof. Deliverables include vector files, animated glitched versions, and a comprehensive style guide.
+                    </p>
+                </div>
+
+                <!-- Service 2: Motion Graphics & Video Editing -->
+                <div class="lg:col-span-1 p-8 border-6 border-hot-pink bg-charcoal rounded-3xl transform -rotate-2 hover:rotate-0 transition-transform duration-500 shadow-[10px_10px_0px_0px_var(--color-hot-pink)]">
+                    <div class="flex items-center text-4xl font-display uppercase text-neon-lime mb-4">
+                        <i data-lucide="zap" class="w-8 h-8 mr-3 text-hot-pink"></i>
+                        Motion & Video
+                    </div>
+                    <p class="font-mono text-white/90">
+                        Full-service video editing with an emphasis on hyper-stylized motion graphics, lower thirds, glitch transitions, and authentic VHS/CRT texturing. Perfect for intros, trailers, and social media content.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Portfolio Section -->
+        <section class="p-8 md:p-16 border-t-6 border-cyber-blue" id="work">
+            <h2 class="text-5xl md:text-6xl font-display uppercase text-hot-pink mb-12 text-center glitch-text" data-glitch="PIXEL_ARCHIVE">
+                PIXEL_ARCHIVE
+            </h2>
+            <div id="portfolio-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Portfolio Cards are inserted here by JS -->
+            </div>
+        </section>
+
+        <!-- Contact Form Component -->
+        <section class="max-w-4xl mx-auto p-8 md:p-12 border-6 border-neon-lime bg-charcoal shadow-2xl my-16 rounded-2xl transform -rotate-1 hover:rotate-0 transition-transform duration-500" id="contact">
+            <h2 class="text-5xl font-display uppercase text-hot-pink mb-2 tracking-wider text-center">
+                <i data-lucide="mail" class="inline w-10 h-10 mr-2 -mt-1 text-cyber-blue"></i>
+                INITIATE CONTACT
+            </h2>
+            <p class="text-center text-white/80 font-mono mb-8">
+                Ready to co-create the next digital phenomenon? Drop me a line below.
+            </p>
+
+            <form id="contact-form" class="space-y-6">
+                <div>
+                    <label for="name" class="block text-lg font-mono text-neon-lime mb-1">
+                        USER_NAME:
+                    </label>
+                    <input
+                        type="text"
+                        id="name"
+                        required
+                        class="w-full p-3 font-mono bg-charcoal text-white border-3 border-hot-pink focus:border-cyber-blue focus:ring-0 outline-none transition-all duration-300 rounded-lg shadow-inner"
+                        placeholder="Type your designation..."
+                    />
+                </div>
+
+                <div>
+                    <label for="email" class="block text-lg font-mono text-neon-lime mb-1">
+                        EMAIL_ADDRESS:
+                    </label>
+                    <input
+                        type="email"
+                        id="email"
+                        required
+                        class="w-full p-3 font-mono bg-charcoal text-white border-3 border-hot-pink focus:border-cyber-blue focus:ring-0 outline-none transition-all duration-300 rounded-lg shadow-inner"
+                        placeholder="[email protected]"
+                    />
+                </div>
+
+                <div>
+                    <label for="message" class="block text-lg font-mono text-neon-lime mb-1">
+                        MESSAGE_PAYLOAD:
+                    </label>
+                    <textarea
+                        id="message"
+                        rows="5"
+                        required
+                        class="w-full p-3 font-mono bg-charcoal text-white border-3 border-hot-pink focus:border-cyber-blue focus:ring-0 outline-none transition-all duration-300 rounded-lg shadow-inner resize-none"
+                        placeholder="Describe your project's signal here..."
+                    ></textarea>
+                </div>
+
+                <button
+                    type="submit"
+                    id="submit-button"
+                    class="w-full flex items-center justify-center text-xl font-display uppercase tracking-widest 
+                        px-8 py-4 border-3 border-neon-lime rounded-lg transition-all duration-300 
+                        bg-neon-lime text-charcoal shadow-[4px_4px_0px_0px_var(--color-hot-pink)] hover:bg-white hover:text-charcoal active:shadow-none"
+                >
+                    <i data-lucide="send" class="w-6 h-6 mr-3"></i>
+                    SEND PIXEL PACKET
+                </button>
+                
+                <p id="status-message" class="text-center font-mono mt-4 hidden"></p>
+            </form>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="w-full border-t-3 border-neon-lime py-6 bg-charcoal">
+        <div class="text-center font-mono text-white/70 text-sm">
+            <p>&copy; 2024 PIXEL PUSHER. All rights reserved.</p>
+            <p class="mt-1 flex justify-center items-center">
+                <i data-lucide="code" class="w-4 h-4 mr-1 text-cyber-blue"></i>
+                Designed with <span class="text-hot-pink mx-1 text-xl">♥</span> and a heavy dose of Tailwind CSS.
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize Lucide Icons after content load
+        lucide.createIcons();
+
+        // Mock Data
+        const portfolioItems = [
+            { 
+                id: 1, type: 'video', 
+                title: 'RETRO FUTURE VLOG', 
+                description: 'A 4K motion graphics overhaul for a popular tech review channel, blending neon lines with lo-fi video artifacts.', 
+                link: '#', 
+                icon: 'video',
+                isVideo: true,
+                delay: 0 
+            },
+            { 
+                id: 2, type: 'logo', 
+                title: 'CYBER CAFE BRANDING', 
+                description: 'Complete visual identity package featuring squircle shapes, chunky typeface, and a glitchy gradient logo.', 
+                link: '#', 
+                icon: 'image',
+                isVideo: false,
+                delay: 100 
+            },
+            { 
+                id: 3, type: 'video', 
+                title: 'VHS GAME TRAILER', 
+                description: 'A nostalgic trailer for an indie game, utilizing heavy scanlines, chromatic aberration, and tape-hiss sound design.', 
+                link: '#', 
+                icon: 'video',
+                isVideo: true,
+                delay: 200 
+            },
+            { 
+                id: 4, type: 'logo', 
+                title: 'MAXIMALIST E-SPORTS', 
+                description: 'Logo mark and animated social media assets for a competitive gaming team. High contrast, low poly aesthetic.', 
+                link: '#', 
+                icon: 'image',
+                isVideo: false,
+                delay: 300 
+            },
+        ];
+
+        // Function to create Portfolio Card HTML
+        function createPortfolioCard(item) {
+            const isVideo = item.isVideo;
+            const iconName = isVideo ? 'video' : 'image';
+            const iconColor = isVideo ? 'text-hot-pink' : 'text-cyber-blue';
+            const borderColor = isVideo ? 'border-hot-pink' : 'border-cyber-blue';
+            const shadowColor = isVideo ? 'shadow-[8px_8px_0px_0px_var(--color-hot-pink)]' : 'shadow-[8px_8px_0px_0px_var(--color-cyber-blue)]';
+            const placeholderText = item.title.replace(/ /g, '+');
+            const placeholderBg = isVideo ? 'FF3399/0B0B0C' : '33CCFF/0B0B0C';
+            const placeholderUrl = `https://placehold.co/400x300/${placeholderBg}?text=${placeholderText}`;
+
+            return `
+                <div 
+                    class="relative p-4 md:p-6 bg-charcoal border-6 ${borderColor} rounded-xl ${shadowColor} 
+                        transition-all duration-500 hover:scale-[1.03] hover:z-10 cursor-pointer overflow-hidden
+                        animate-flash"
+                    style="animation-delay: ${item.delay}ms;"
+                >
+                    <!-- Visual Placeholder (Y2K style) -->
+                    <div class="relative mb-4 overflow-hidden border-3 border-neon-lime bg-white/10 rounded-lg h-48 sm:h-64">
+                        <img 
+                            src="${placeholderUrl}" 
+                            alt="${item.title}" 
+                            class="w-full h-full object-cover transition-opacity duration-500 hover:opacity-75"
+                            onerror="this.onerror=null; this.src='${placeholderUrl}';"
+                        />
+                        <div class="absolute top-0 right-0 p-2 ${iconColor} bg-charcoal border-l-3 border-b-3 ${borderColor}">
+                            <i data-lucide="${iconName}" class="w-8 h-8"></i>
+                        </div>
+                    </div>
+                    
+                    <!-- Content -->
+                    <h3 class="text-3xl font-display uppercase text-neon-lime mb-2 tracking-wider">${item.title}</h3>
+                    <p class="text-white/80 font-mono text-sm mb-4">${item.description}</p>
+                    
+                    <!-- View Project Link -->
+                    <a 
+                        href="${item.link}" 
+                        target="_blank" 
+                        rel="noopener noreferrer"
+                        class="inline-flex items-center text-lg font-mono text-white hover:text-neon-lime transition duration-300 relative group"
+                    >
+                        <i data-lucide="link" class="w-4 h-4 mr-2"></i>
+                        <span class="group-hover:glitch-text" data-glitch="VIEW PROJECT">
+                            VIEW PROJECT
+                        </span>
+                    </a>
+                </div>
+            `;
+        }
+
+        // Render Portfolio Cards
+        window.onload = function() {
+            const grid = document.getElementById('portfolio-grid');
+            if (grid) {
+                grid.innerHTML = portfolioItems.map(createPortfolioCard).join('');
+                lucide.createIcons(); // Re-initialize icons for dynamically added content
+            }
+        };
+
+        // Contact Form Logic (Simulation)
+        const contactForm = document.getElementById('contact-form');
+        const submitButton = document.getElementById('submit-button');
+        const statusMessage = document.getElementById('status-message');
+
+        if (contactForm && submitButton && statusMessage) {
+            contactForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Set sending state
+                submitButton.disabled = true;
+                submitButton.innerHTML = '<i data-lucide="sparkles" class="w-6 h-6 mr-3 animate-spin-slow"></i> TRANSMITTING...';
+                submitButton.classList.remove('bg-neon-lime', 'hover:bg-white');
+                submitButton.classList.add('bg-cyber-blue', 'text-charcoal', 'opacity-70');
+                statusMessage.classList.add('hidden');
+                lucide.createIcons();
+                
+                // Simulate API call
+                setTimeout(() => {
+                    // Reset button appearance
+                    submitButton.disabled = false;
+                    submitButton.classList.remove('bg-cyber-blue', 'opacity-70');
+                    submitButton.classList.add('bg-neon-lime', 'hover:bg-white');
+                    
+                    const success = Math.random() > 0.1; // 90% success rate
+
+                    if (success) {
+                        submitButton.innerHTML = '<i data-lucide="sparkles" class="w-6 h-6 mr-3"></i> PIXELS SENT!';
+                        statusMessage.textContent = 'SUCCESS: Message Received. Expect a reply soon.';
+                        statusMessage.classList.remove('hidden', 'text-hot-pink');
+                        statusMessage.classList.add('text-neon-lime');
+                        contactForm.reset();
+                    } else {
+                        submitButton.innerHTML = '<i data-lucide="send" class="w-6 h-6 mr-3"></i> RETRY ERROR';
+                        statusMessage.textContent = 'ERROR: Transmission Failed. Please check inputs and retry.';
+                        statusMessage.classList.remove('hidden', 'text-neon-lime');
+                        statusMessage.classList.add('text-hot-pink');
+                    }
+                    lucide.createIcons();
+                }, 1500);
+            });
+        }
+    </script>
+</body>
+</html>
